@@ -1,11 +1,21 @@
-import { useMutation } from '@tanstack/react-query'
-import axiosInstance from '../config/axios'
+import { useMutation } from "@tanstack/react-query"
+import { postRegisterFunc } from "../function/postRegisterFunc"
+
 
 export const usePostRegister = () => {
-  return useMutation({
-    mutationFn: async (userData) => {
-      const { data } = await axiosInstance.post('/register', userData)
-      return data
-    },
-  })
+
+
+    const { mutate, isPending, isError, isSuccess } = useMutation({
+        mutationFn: item => postRegisterFunc(item),
+        onError: (error) => {
+            return error
+
+        },
+        onSuccess: (item) => {
+            return item
+
+        },
+        mutationKey: ["post-register"]
+    })
+    return { mutate, isSuccess, isError, isPending, }
 }

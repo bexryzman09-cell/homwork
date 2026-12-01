@@ -1,26 +1,20 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import React from 'react'
+import MainLayout from '../layouts/MainLayout'
+import { Route, Routes } from 'react-router-dom'
+import { routes } from '.'
 
-import Home from '../pages/HomePages'
-import Login from '../pages/LoginPages'
-import Register from '../pages/RegisterPages'
-
-import ProtectedRoute from './ProtectedRoute'
-
-function AppRouter() {
-  return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
-
-      <Route path="/register" element={<Register />} />
-      <Route path="/login" element={<Login />} />
-
-      <Route element={<ProtectedRoute />}>
-        <Route path="/home" element={<Home />} />
-      </Route>
-
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
-  )
+const AppRouter = () => {
+    return (
+        <Routes>
+            <Route element={<MainLayout />}>
+                {
+                    routes.map(item => {
+                        return (<Route key={item.id} path={item.path} element={item.element } />)
+                    })
+                }
+            </Route>
+        </Routes>
+    )
 }
 
 export default AppRouter

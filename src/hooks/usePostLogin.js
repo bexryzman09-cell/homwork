@@ -1,11 +1,21 @@
-import { useMutation } from '@tanstack/react-query'
-import axiosInstance from '../config/axios'
+import { useMutation } from "@tanstack/react-query"
+import { postLoginFunc } from "../function/postLoginFunc"
+
 
 export const usePostLogin = () => {
-  return useMutation({
-    mutationFn: async (userData) => {
-      const { data } = await axiosInstance.post('/login', userData)
-      return data
-    },
-  })
+
+
+    const { mutate, isPending, isError, isSuccess } = useMutation({
+        mutationFn: item => postLoginFunc(item),
+        onError: (error) => {
+            return error
+
+        },
+        onSuccess: (item) => {
+            return item
+
+        },
+        mutationKey: ["post-login"]
+    })
+    return { mutate, isSuccess, isError, isPending, }
 }

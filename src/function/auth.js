@@ -8,6 +8,6 @@ export const getUser = () => {
   return user ? JSON.parse(user) : null
 }
 
-export const logout = () => {
-  localStorage.removeItem('user')
-}
+    export const logout = () => {
+    localStorage.removeItem('user')
+    }
